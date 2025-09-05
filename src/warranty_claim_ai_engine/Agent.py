@@ -57,12 +57,9 @@ class WarrantyClaimAgent:
             
             data = f"""{state["extracted_data"]} and {state["image_data"]} enhance this data and 
             provide a structured data"""
-            
-            # FIX 1: Pass messages as list to invoke
+
             messages = [HumanMessage(content=data)]
             enhanced_data = self.model.invoke(messages)
-            
-            # FIX 2: Properly append messages - enhanced_data is already an AIMessage
             state["messages"].append(HumanMessage(content=data))
             state["messages"].append(enhanced_data)
             state["enhanced_data"] = enhanced_data.content if hasattr(enhanced_data, 'content') else str(enhanced_data)
@@ -89,14 +86,9 @@ class WarrantyClaimAgent:
             
             messages = state.get("messages", [])
             messages.append(HumanMessage(content=validation_prompt))
-            
-            # FIX 3: Pass messages to invoke
             validation_response = self.model.invoke(messages)
-            
-            # validation_response is already an AIMessage
             state["messages"].append(validation_response)
             state["validation_result"] = validation_response.content if hasattr(validation_response, 'content') else str(validation_response)
-            
             print("Validation Node Executed Successfully")
             return state
         except Exception as e:
@@ -163,10 +155,7 @@ class WarrantyClaimAgent:
             
             messages = state.get("messages", [])
             messages.append(HumanMessage(content=policy_prompt))
-            
-            # FIX 5: Pass messages to invoke
             policy_response = self.model.invoke(policy_prompt)
-            
             state["messages"].append(policy_response)
             state["policy_analysis"] = policy_response.content if hasattr(policy_response, 'content') else str(policy_response)
             
