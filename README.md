@@ -27,7 +27,7 @@ The system processes warranty claims through a series of steps orchestrated by a
 To use the Warranty Claim AI System, you first need to clone the repository and install the required dependencies.
 
 ```bash
-git clone https://github.com/your-username/Warranty-Claim-AI.git
+git clone https://github.com/54g0/Warranty-Claim-AI-Agent.git
 cd Warranty-Claim-AI
 pip install -r requirements.txt
 ```
